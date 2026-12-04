@@ -1,6 +1,78 @@
 {
- "actualizado": "2026-12-03T07:55+00:00",
+ "actualizado": "2026-12-04T15:09+00:00",
  "items": [
+  {
+   "t": "Resolución de 25 de noviembre de 2026, de la Delegación Territorial de Educación en Sevilla, por la que se conceden subvenciones en el ámbito provincial a federaciones provinciales de asociaciones del alumnado y de asociaciones del alumnado en Andalucía con la finalidad de promover y desarrollar proyectos o programas que potencien y favorezcan la participación para el curso 2026/2027.",
+   "url": "https://www.juntadeandalucia.es/boja/2026/235/39.html",
+   "org": "Consejería de Educación",
+   "sec": "3. Otras disposiciones",
+   "bol": "235/2026",
+   "fecha": "2026-12-04",
+   "imp": true,
+   "ruido": false,
+   "emoji": "💶",
+   "tipo": "Ayudas"
+  },
+  {
+   "t": "Resolución de 25 de noviembre de 2026, de la Delegación Territorial de Educación en Sevilla, por la que se conceden subvenciones en el ámbito provincial a actuaciones de las asociaciones sin ánimo de lucro para la prevención, seguimiento y control del absentismo escolar mediante la aplicación de medidas de compensación educativa de las desigualdades, durante el curso 2026-2027.",
+   "url": "https://www.juntadeandalucia.es/boja/2026/235/38.html",
+   "org": "Consejería de Educación",
+   "sec": "3. Otras disposiciones",
+   "bol": "235/2026",
+   "fecha": "2026-12-04",
+   "imp": false,
+   "ruido": true,
+   "emoji": "💶",
+   "tipo": "Ayudas"
+  },
+  {
+   "t": "Resolución de 25 de noviembre de 2026, de la Delegación Territorial de Educación en Sevilla, por la que se conceden subvenciones en el ámbito provincial a entidades locales para la prevención, seguimiento y control del absentismo escolar, así como para la atención del alumnado inmigrante mediante la aplicación de medidas de compensación educativa de las desigualdades, durante el curso 2026-2027.",
+   "url": "https://www.juntadeandalucia.es/boja/2026/235/37.html",
+   "org": "Consejería de Educación",
+   "sec": "3. Otras disposiciones",
+   "bol": "235/2026",
+   "fecha": "2026-12-04",
+   "imp": false,
+   "ruido": true,
+   "emoji": "💶",
+   "tipo": "Ayudas"
+  },
+  {
+   "t": "Resolución de 25 de noviembre de 2026, de la Delegación Territorial de Educación en Sevilla, por la que se conceden subvenciones en el ámbito provincial a entidades sin ánimo de lucro de y pro inmigrantes para el desarrollo de programas de mediación intercultural durante el curso 2026-2027.",
+   "url": "https://www.juntadeandalucia.es/boja/2026/235/36.html",
+   "org": "Consejería de Educación",
+   "sec": "3. Otras disposiciones",
+   "bol": "235/2026",
+   "fecha": "2026-12-04",
+   "imp": false,
+   "ruido": true,
+   "emoji": "💶",
+   "tipo": "Ayudas"
+  },
+  {
+   "t": "Resolución de 30 de noviembre de 2026, de la Secretaría General Técnica, por la que se acuerda la remisión del expediente administrativo a la Sección Tercera de la Sala de lo Contencioso-Administrativo de Sevilla del Tribunal Superior de Justicia de Andalucía, Ceuta y Melilla y se emplaza a los terceros interesados.",
+   "url": "https://www.juntadeandalucia.es/boja/2026/235/35.html",
+   "org": "Consejería de Educación",
+   "sec": "3. Otras disposiciones",
+   "bol": "235/2026",
+   "fecha": "2026-12-04",
+   "imp": false,
+   "ruido": false,
+   "emoji": "📄",
+   "tipo": "Otros"
+  },
+  {
+   "t": "Orden de 13 de noviembre de 2026, por la que se concede el cambio de titularidad de los centros docentes privados «Entrepinos» y «Tierrallana» de Aljaraque (Huelva). (PP. 2281/2026).",
+   "url": "https://www.juntadeandalucia.es/boja/2026/235/34.html",
+   "org": "Consejería de Educación",
+   "sec": "3. Otras disposiciones",
+   "bol": "235/2026",
+   "fecha": "2026-12-04",
+   "imp": false,
+   "ruido": true,
+   "emoji": "🏫",
+   "tipo": "Centros"
+  },
   {
    "t": "Resolución de 27 de noviembre de 2026, de la Dirección General de Inclusión, Convivencia y Participación, por la que se hace público el fallo del jurado de concesión de los Premios Anuales a la Promoción de la Cultura de Paz y la Convivencia Escolar en Andalucía, correspondientes a la convocatoria del curso 2026/2027.",
    "url": "https://www.juntadeandalucia.es/boja/2026/234/53.html",
