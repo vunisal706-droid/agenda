@@ -257,6 +257,11 @@ tr.current td{background:rgba(227,231,251,.7)}
     <p class="note">Una vez instalada funciona sin conexión.</p>
     <button class="ghost" onclick="howto.close()">Cerrar</button>
   </dialog>
+  <dialog id="novParte">
+    <h2 class="dh">🆕 Novedades</h2>
+    <p>El <b>parte mensual de ausencias</b> ya no se publica en la sala de profesorado. Y la <b>autoevaluación</b> lleva ya la ruta del módulo nuevo de Séneca.</p>
+    <button class="ghost" onclick="novParte.close()">Entendido</button>
+  </dialog>
   <dialog id="novCitas">
     <h2 class="dh">🆕 Novedades</h2>
     <p>📅 Ya salen en la agenda las <b>reuniones de Programas del cole</b> (quincenales del PROA, comisiones del PROA+ y coordinación ZTS). Las <b>quincenales</b> traen el enlace <b>«Entrar y rellenar la reunión»</b> para la monitora y la tutora.</p>
@@ -319,7 +324,7 @@ const TW=[
 [10,0,0,'','D','ORG','Grabar coordinadores de ciclo','','Centro → Organización del centro → Órganos del centro → Órganos de coordinación docente',''],
 [10,0,0,'','D','PER','Asignar tutores/as del profesorado en prácticas','Solo con perfil de dirección.','Personal → Profesorado en prácticas → Asignación de tutores','man'],
 [11,2,8,'','S','MAT','Certificación de matrícula','','','cert'],
-[11,1,15,'Hasta el 15','D','ORG','Grabar Plan de Mejora e informe de aprobación del Consejo Escolar','Ambos en el mismo sitio. Pendiente de novedades 26/27.','Centro → Proceso de Autoevaluación y Mejora → Plan de Mejora',''],
+[11,0,0,'','D','ORG','Autoevaluación: valores objetivo y propuestas de mejora','Módulo nuevo del curso 2026/27. Confirma en Séneca el plazo de este curso.','Centro → Autoevaluación del Centro',''],
 [11,0,0,'','D','CE','Convocar CE extraordinario «Día de la Constitución» si no está en el PAC','','',''],
 [12,20,31,'Desde el 20','D','PER','Propuesta inicial de vacantes (hasta el 12 de enero)','','Personal → Planificación de la plantilla → Planificación de puestos',''],
 [1,1,17,'Hasta el 17','S','GE','Fichero 190 – Retenciones de IRPF','','','aeat'],
@@ -464,8 +469,7 @@ const TA=[
 [6,1,30,'Antes del 30','DS','PROG','Generar certificados de planes y programas','','','prog'],
 // JULIO / AGOSTO
 [7,1,3,'Antes del 3','D','PER','Planificación de la plantilla del próximo curso','','Personal → Planificación de la plantilla → Planificación de puestos','plant'],
-[7,1,31,'Hasta el 31/08','DJ','ORG','Grabar la Memoria de Autoevaluación tras su aprobación','Decreto 328/2010, art. 26.','Centro → Proceso de Autoevaluación y Mejora → Memoria de Autoevaluación',''],
-[8,1,31,'Hasta el 31','DJ','ORG','Grabar la Memoria de Autoevaluación (último plazo)','','Centro → Proceso de Autoevaluación y Mejora → Memoria de Autoevaluación',''],
+[9,1,29,'Antes del 30','DJ','ORG','Cerrar y firmar la Memoria de Autoevaluación','Módulo nuevo, desde el curso 2026/27. Decreto 328/2010, art. 26.','Centro → Autoevaluación del Centro',''],
 [7,0,0,'Periodo estival','DJ','ORG','Dossier/USB de bienvenida al profesorado con la documentación del centro','','',''],
 [8,0,0,'Periodo estival','DJ','ORG','Plan de trabajo y reuniones de la semana previa a la llegada del alumnado','','',''],
 [8,0,0,'Periodo estival','JS','VAR','Comunicar a familias NEAE la convocatoria de becas y ayudas','','','neae']
@@ -548,7 +552,7 @@ const PROAP=[
 // tareas que se repiten
 const REP=[];
 [10,11,12,1,2,3,4,5,6].forEach(m=>{
-  REP.push([m,1,5,'Del 1 al 5','DJ','PER','Generar parte de baja mensual, firmarlo y publicarlo en la sala de profesorado','','',''],
+  REP.push([m,1,5,'Del 1 al 5','DJ','PER','Generar y firmar el parte mensual de ausencias','Desde el 10/10/2026 ya no se cuelga en el tablón ni se manda al profesorado: lo custodia el equipo directivo.','Personal → Ausencias → Relación de partes mensuales',''],
            [m,1,5,'Del 1 al 5','J','CONV','Revisión de la asistencia del alumnado y comunicación a familias','','',''],
            [m,1,5,'Del 1 al 5','J','CONV','Grabar casos comunicados al Equipo Técnico de Absentismo','','','']);
 });
@@ -621,6 +625,8 @@ document.getElementById('today').textContent='Hoy es '+now.toLocaleDateString('e
 
 const KEY='capi-agendaED-'+startY;
 let done=LS(KEY)||{}, role=LS('capi-agendaED-rol')||'';
+// Tareas con el título cambiado en dic. 2026: se conserva la marca de «hecha»
+[[/^(\d+\|)Generarpartedebajamensual,.*/,'$1Generaryfirmarelpartemensualdeausencias'],[/^(11\|)GrabarPlandeMejorae.*/,'$1Autoevaluación:valoresobjetivoypropuestasdemejora']].forEach(([x,y])=>Object.keys(done).filter(k=>x.test(k)).forEach(k=>{const n=k.replace(x,y);if(!(n in done))done[n]=done[k]}));
 rebuild();
 // Reuniones de Programas del cole (quincenales PROA, comisiones PROA+, coordinación ZTS)
 fetch('https://gestorpt-7946b-default-rtdb.europe-west1.firebasedatabase.app/programas_publico/citas.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{
@@ -937,6 +943,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 btn.onclick=async()=>{ if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')btn.style.display='none';} else document.getElementById('howto').showModal(); };
 addEventListener('appinstalled',()=>btn.style.display='none');
 // Aviso de novedades: una sola vez por dispositivo
+if(!LS('nov-parte-2612')){['nov-parte-2612','nov-citas-prog-2611b','nov-proa-plazo-1011','nov-proa-adenda-2611','nov-proa-act-2611','nov-proa-and-2611','nov-pildoras-proa-2611','nov-zts-meq-proa-2627'].forEach(k=>LS(k,1));setTimeout(()=>{try{document.getElementById('novParte').showModal()}catch(e){}},600);}
 if(LS('nov-proa-plazo-1011')&&!LS('nov-citas-prog-2611b')){LS('nov-citas-prog-2611b',1);setTimeout(()=>{try{document.getElementById('novCitas').showModal()}catch(e){}},700);}
 if(!LS('nov-proa-plazo-1011')){LS('nov-proa-plazo-1011',1);LS('nov-proa-adenda-2611',1);LS('nov-proa-act-2611',1);LS('nov-proa-and-2611',1);LS('nov-pildoras-proa-2611',1);LS('nov-zts-meq-proa-2627',1);setTimeout(()=>{try{document.getElementById('novProaAnd').showModal()}catch(e){}},600);}
 if(LS('nov-zts-meq-proa-2627')&&!LS('nov-pildoras-proa-2611')){LS('nov-pildoras-proa-2611',1);setTimeout(()=>{try{document.getElementById('novProa').showModal()}catch(e){}},600);}
