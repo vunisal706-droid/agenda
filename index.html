@@ -259,7 +259,7 @@ tr.current td{background:rgba(227,231,251,.7)}
   </dialog>
   <dialog id="novParte">
     <h2 class="dh">🆕 Novedades</h2>
-    <p>Añadida la <b>conciliación bancaria obligatoria</b>, en abril y en octubre.</p>
+    <p>Plazos oficiales de enero: <b>190</b>, hasta el 14; <b>296</b>, hasta el 15; <b>347</b>, hasta el 1 de febrero.</p>
     <button class="ghost" onclick="novParte.close()">Entendido</button>
   </dialog>
   <dialog id="novCitas">
@@ -327,8 +327,9 @@ const TW=[
 [11,0,0,'','D','ORG','Autoevaluación: valores objetivo y propuestas de mejora','Módulo nuevo del curso 2026/27. Confirma en Séneca el plazo de este curso.','Centro → Autoevaluación del Centro',''],
 [11,0,0,'','D','CE','Convocar CE extraordinario «Día de la Constitución» si no está en el PAC','','',''],
 [12,20,31,'Desde el 20','D','PER','Propuesta inicial de vacantes (hasta el 12 de enero)','','Personal → Planificación de la plantilla → Planificación de puestos',''],
-[1,1,17,'Hasta el 17','S','GE','Fichero 190 – Retenciones de IRPF','','','aeat'],
-[1,1,31,'Hasta el 31','S','GE','Fichero 347 – Pago a proveedores','','','aeat'],
+[1,1,14,'Hasta el 14','S','GE','Fichero 190 – Retenciones de IRPF','También rentas exentas, como dietas o desplazamientos.','','aeat'],
+[1,1,15,'Hasta el 15','S','GE','Modelo 296: retenciones a extranjeros no residentes (solo si las hay)','Se rellena la plantilla y se manda a sgt.impuestos.ced@juntadeandalucia.es','',''],
+[1,1,31,'Hasta el 1 de febrero','S','GE','Fichero 347 – Pago a proveedores (hasta el 1 de febrero)','Facturas con fecha de entrada en 2026. Comprobar el número de proveedores.','','aeat'],
 [1,25,31,'Final de mes','SD','GE','Consejo Escolar: presupuesto de ingresos y gastos actualizado','Tras conocer el presupuesto asignado al centro.','',''],
 [1,1,9,'Primeros días','S','VAR','Iniciar libro de registro de entrada y salida del año nuevo','Secuencia a 1 en entrada y salida.','Utilidades → Registro electrónico → Configuración',''],
 [1,1,12,'Hasta el 12','D','PER','Propuesta inicial de vacantes','','Personal → Planificación de la plantilla → Planificación de puestos',''],
@@ -945,7 +946,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 btn.onclick=async()=>{ if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')btn.style.display='none';} else document.getElementById('howto').showModal(); };
 addEventListener('appinstalled',()=>btn.style.display='none');
 // Aviso de novedades: una sola vez por dispositivo
-if(!LS('nov-concilia-2612')){['nov-concilia-2612','nov-citas-prog-2611b','nov-proa-plazo-1011','nov-proa-adenda-2611','nov-proa-act-2611','nov-proa-and-2611','nov-pildoras-proa-2611','nov-zts-meq-proa-2627'].forEach(k=>LS(k,1));setTimeout(()=>{try{document.getElementById('novParte').showModal()}catch(e){}},600);}
+if(!LS('nov-aeat-2612')){['nov-aeat-2612','nov-concilia-2612','nov-citas-prog-2611b','nov-proa-plazo-1011','nov-proa-adenda-2611','nov-proa-act-2611','nov-proa-and-2611','nov-pildoras-proa-2611','nov-zts-meq-proa-2627'].forEach(k=>LS(k,1));setTimeout(()=>{try{document.getElementById('novParte').showModal()}catch(e){}},600);}
 if(LS('nov-proa-plazo-1011')&&!LS('nov-citas-prog-2611b')){LS('nov-citas-prog-2611b',1);setTimeout(()=>{try{document.getElementById('novCitas').showModal()}catch(e){}},700);}
 if(!LS('nov-proa-plazo-1011')){LS('nov-proa-plazo-1011',1);LS('nov-proa-adenda-2611',1);LS('nov-proa-act-2611',1);LS('nov-proa-and-2611',1);LS('nov-pildoras-proa-2611',1);LS('nov-zts-meq-proa-2627',1);setTimeout(()=>{try{document.getElementById('novProaAnd').showModal()}catch(e){}},600);}
 if(LS('nov-zts-meq-proa-2627')&&!LS('nov-pildoras-proa-2611')){LS('nov-pildoras-proa-2611',1);setTimeout(()=>{try{document.getElementById('novProa').showModal()}catch(e){}},600);}
